@@ -85,7 +85,7 @@
           <strong><a href="https://www.scopus.com/pages/home#basic" target="_blank" rel="noopener">Elsevier Scopus database</a></strong>.
         </p>
         <p class="hero-body hero-body-note">
-          The data is updated annually, with the latest update in <strong id="mat-last-updated">June 2026</strong>.
+          The data is updated annually, with the latest update in <strong data-last-updated>June 2026</strong>.
           The reported numbers should be interpreted as indicators of overall trends rather than exact totals.
         </p>
       </div>
@@ -102,7 +102,7 @@
                stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/>
             <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
             <line x1="3" y1="10" x2="21" y2="10"/></svg>
-          Last updated: June 2026
+          Last updated: <span data-last-updated>June 2026</span>
         </span>
         <span class="meta-badge">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -167,8 +167,10 @@
       </svg>
     </button>
     <div class="sub-nav-panel" id="mat-fig-menu-panel">
-      <a class="sub-nav-link" href="#mat-fig1">Fig.&nbsp;1 · Growth trends</a>
-      <a class="sub-nav-link" href="#mat-fig3">Fig.&nbsp;3 · Data categories</a>
+      <a class="sub-nav-link" href="#mat-fig1">Fig.&nbsp;1 · AI proportions</a>
+      <a class="sub-nav-link" href="#mat-fig2">Fig.&nbsp;2 · Prediction vs. design</a>
+      <a class="sub-nav-link" href="#mat-fig3">Fig.&nbsp;3 · Category counts</a>
+      <a class="sub-nav-link" href="#mat-fig4">Fig.&nbsp;4 · Category proportions</a>
     </div>
   </div>
 </nav>
@@ -192,135 +194,122 @@
   <div class="container-wide">
 
     <!-- ── Fig 1 ──────────────────────────────────────────── -->
-    <section class="explore-section" id="mat-fig1" aria-labelledby="mat-label-fig1">
-      <p class="stats-section-title" id="mat-label-fig1">
-        Figure 1 · Growth trends of generative and multimodal AI in materials research (2020–2025)
-      </p>
-      <div class="grid-2">
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">
-              Fig. 1a · Proportion of multimodal AI, generative AI, and their intersection
-              <span class="help-tip" role="tooltip" tabindex="0"
-                data-tip="Proportion of multimodal AI, generative AI, and generative and multimodal AI publications relative to all AI for materials publications, 2020–2025.">?</span>
-            </span>
-            <div class="card-actions">
-              <button class="card-action-btn" id="dl-png-mat1a" aria-label="Download as PNG">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/>
-                  <line x1="12" y1="15" x2="12" y2="3"/>
-                </svg>PNG
-              </button>
-              <button class="card-action-btn" id="dl-csv-mat1a" aria-label="Download data as CSV">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/>
-                </svg>CSV
-              </button>
-            </div>
+    <section class="explore-section" id="mat-fig1" aria-labelledby="title-mat-fig1">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" id="title-mat-fig1">
+            Fig. 1 · Proportion of multimodal AI, generative AI, and generative and multimodal AI publications in materials research
+            <span class="help-tip" role="tooltip" tabindex="0"
+              data-tip="Proportion of multimodal AI, generative AI, and generative and multimodal AI publications relative to all AI for materials publications, 2020–2025.">?</span>
+          </span>
+          <div class="card-actions">
+            <button class="card-action-btn" id="dl-png-mat1" aria-label="Download as PNG">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>PNG
+            </button>
+            <button class="card-action-btn" id="dl-csv-mat1" aria-label="Download data as CSV">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/>
+              </svg>CSV
+            </button>
           </div>
-          <div id="mat-chart1a" class="chart-wrap"></div>
-          <p class="card-caption">
-            Proportion of multimodal AI, generative AI, and their intersection in materials AI
-            publications from 2020 to 2025. Data retrieved from the Elsevier Scopus database.
-          </p>
         </div>
+        <div id="mat-chart1" class="chart-wrap"></div>
+        <p class="card-caption">
+          The “generative and multimodal AI” term refers to publications that matched both the “multimodal AI” and “generative AI” groups.
+        </p>
+      </div>
+    </section>
 
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">
-              Fig. 1b · Multimodal AI studies in property prediction and materials design
-              <span class="help-tip" role="tooltip" tabindex="0"
-                data-tip="Annual counts of multimodal AI publications focused on property prediction versus materials design, 2020–2025.">?</span>
-            </span>
-            <div class="card-actions">
-              <button class="card-action-btn" id="dl-png-mat1b" aria-label="Download as PNG">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/>
-                  <line x1="12" y1="15" x2="12" y2="3"/>
-                </svg>PNG
-              </button>
-              <button class="card-action-btn" id="dl-csv-mat1b" aria-label="Download data as CSV">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/>
-                </svg>CSV
-              </button>
-            </div>
+    <!-- ── Fig 2 ──────────────────────────────────────────── -->
+    <section class="explore-section" id="mat-fig2" aria-labelledby="title-mat-fig2">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" id="title-mat-fig2">
+            Fig. 2 · AI publications in materials research in property prediction and materials design
+            <span class="help-tip" role="tooltip" tabindex="0"
+              data-tip="Annual counts of AI publications focused on property prediction versus materials design, 2020–2025.">?</span>
+          </span>
+          <div class="card-actions">
+            <button class="card-action-btn" id="dl-png-mat2" aria-label="Download as PNG">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>PNG
+            </button>
+            <button class="card-action-btn" id="dl-csv-mat2" aria-label="Download data as CSV">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/>
+              </svg>CSV
+            </button>
           </div>
-          <div id="mat-chart1b" class="chart-wrap"></div>
-          <p class="card-caption">
-            Increasing numbers of multimodal AI studies in property prediction and materials design,
-            2020–2025. Data retrieved from the Elsevier Scopus database.
-          </p>
         </div>
-
+        <div id="mat-chart2" class="chart-wrap"></div>
+        <p class="card-caption">
+          Increasing numbers of AI studies in property prediction and materials design.
+        </p>
       </div>
     </section>
 
     <!-- ── Fig 3 ──────────────────────────────────────────── -->
-    <section class="explore-section" id="mat-fig3" aria-labelledby="mat-label-fig3">
-      <p class="stats-section-title" id="mat-label-fig3">
-        Figure 3 · Growth and shifting data categories in multimodal materials AI
-      </p>
-      <div class="grid-2">
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">
-              Fig. 3a · Rapid increase in multimodal AI publications
-              <span class="help-tip" role="tooltip" tabindex="0"
-                data-tip="Annual count of multimodal AI publications in materials research, broken down by four data categories.">?</span>
-            </span>
-            <div class="card-actions">
-              <button class="card-action-btn" id="dl-png-mat3a" aria-label="Download as PNG">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/>
-                  <line x1="12" y1="15" x2="12" y2="3"/>
-                </svg>PNG
-              </button>
-              <button class="card-action-btn" id="dl-csv-mat3a" aria-label="Download data as CSV">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/>
-                </svg>CSV
-              </button>
-            </div>
+    <section class="explore-section" id="mat-fig3" aria-labelledby="title-mat-fig3">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" id="title-mat-fig3">
+            Fig. 3 · Multimodal AI publications in materials research by data category
+            <span class="help-tip" role="tooltip" tabindex="0"
+              data-tip="Annual count of multimodal AI publications in materials research, broken down by four data categories.">?</span>
+          </span>
+          <div class="card-actions">
+            <button class="card-action-btn" id="dl-png-mat3" aria-label="Download as PNG">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>PNG
+            </button>
+            <button class="card-action-btn" id="dl-csv-mat3" aria-label="Download data as CSV">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/>
+              </svg>CSV
+            </button>
           </div>
-          <div id="mat-chart3a" class="chart-wrap"></div>
-          <p class="card-caption">
-            A rapid increase in multimodal AI publications, highlighting four data categories:
-            composition, microstructure, processing, and testing &amp; characterisation.
-            Data retrieved from the Elsevier Scopus database.
-          </p>
         </div>
+        <div id="mat-chart3" class="chart-wrap"></div>
+        <p class="card-caption">
+          Publications match "Multimodal AI for materials" query and involve at least one of four materials data categories:           composition, microstructure, processing, and testing &amp; characterisation.
+        </p>
+      </div>
+    </section>
 
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">
-              Fig. 3b · Contributions of data categories in multimodal studies
-              <span class="help-tip" role="tooltip" tabindex="0"
-                data-tip="Proportional contributions of the four data categories in multimodal AI materials studies, 2020–2025.">?</span>
-            </span>
-            <div class="card-actions">
-              <button class="card-action-btn" id="dl-png-mat3b" aria-label="Download as PNG">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/>
-                  <line x1="12" y1="15" x2="12" y2="3"/>
-                </svg>PNG
-              </button>
-              <button class="card-action-btn" id="dl-csv-mat3b" aria-label="Download data as CSV">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/>
-                </svg>CSV
-              </button>
-            </div>
+    <!-- ── Fig 4 ──────────────────────────────────────────── -->
+    <section class="explore-section" id="mat-fig4" aria-labelledby="title-mat-fig4">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" id="title-mat-fig4">
+            Fig. 4 · Relative proportion of the materials data categories in multimodal AI publications
+            <span class="help-tip" role="tooltip" tabindex="0"
+              data-tip="Proportional contributions of the four data categories in multimodal AI materials studies, 2020–2025.">?</span>
+          </span>
+          <div class="card-actions">
+            <button class="card-action-btn" id="dl-png-mat4" aria-label="Download as PNG">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>PNG
+            </button>
+            <button class="card-action-btn" id="dl-csv-mat4" aria-label="Download data as CSV">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/>
+              </svg>CSV
+            </button>
           </div>
-          <div id="mat-chart3b" class="chart-wrap"></div>
-          <p class="card-caption">
-            Contributions of composition, microstructure, processing, and testing &amp; characterisation
-            data in multimodal studies. Data retrieved from the Elsevier Scopus database.
-          </p>
         </div>
-
+        <div id="mat-chart4" class="chart-wrap"></div>
+        <p class="card-caption">
+          Publications spanning multiple categories are counted in each.
+        </p>
       </div>
     </section>
 
@@ -340,7 +329,7 @@
         <p style="font-size:13.5px;color:var(--text-muted);line-height:1.75;max-width:380px;margin-top:10px">
           Interactive data visualisations covering generative and multimodal AI trends
           in Materials research. Coverage: Scopus 2020–2025.
-          Last updated <span id="mat-footer-last-updated">June 2026</span>.
+          Last updated <span data-last-updated>June 2026</span>.
         </p>
         <!-- BIBTEX BLOCK — uncomment when paper is published
         <p style="font-size:13.5px;color:var(--text-muted);margin-top:8px">
