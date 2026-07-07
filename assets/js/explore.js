@@ -12,8 +12,6 @@
                showChartError, downloadCSVFile, downloadPNG)
    ============================================================ */
 
-const LAST_UPDATED = 'January 2026';
-
 /* ── Per-figure metadata (tips & captions only) ──────────── */
 const FIGURES = {
   chart1: {

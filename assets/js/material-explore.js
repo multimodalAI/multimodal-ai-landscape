@@ -1,6 +1,6 @@
 /* ============================================================
    material-explore.js — chart renderers for the Materials
-   Science dataset (Fig. 1a, 1b, 3a, 3b).
+   Science dataset (Fig. 1,2,3,4).
 
    Depends on: common.js (fetchJSON, csv, num, showSkeleton,
                hideSkeleton, showChartError, downloadCSVFile,
@@ -49,9 +49,9 @@ function wireCSV(btnId, data, filename) {
   if (btn) btn.addEventListener('click', () => downloadCSVFile(filename, data));
 }
 
-/* ── Fig 1a — proportions line chart ─────────────────────── */
-async function matDrawFig1a() {
-  const id = 'mat-chart1a';
+/* ── Fig 1 — proportions line chart ───────────────────────── */
+async function matDrawFig1() {
+  const id = 'mat-chart1';
   showSkeleton(id);
   try {
     const rows  = await csv(MAT_DATA_ROOT + 'fig1a-proportions.csv');
@@ -81,14 +81,14 @@ async function matDrawFig1a() {
       yaxis: { title: { text: 'Proportion in AI for materials papers (%)', font: { size: 11 }, standoff: 8 },
                gridcolor: '#e2e8f0', linecolor: '#cbd5e1', tickfont: { size: 11 }, ticksuffix: '%' }
     }), MAT_CONFIG);
-    wirePNG('dl-png-mat1a', id, 'mat-fig1a-proportions');
-    wireCSV('dl-csv-mat1a', rows, 'fig1a-proportions.csv');
+    wirePNG('dl-png-mat1', id, 'mat-fig1-proportions');
+    wireCSV('dl-csv-mat1', rows, 'fig1-proportions.csv');
   } catch (e) { showChartError(id, e.message); }
 }
 
-/* ── Fig 1b — grouped bar: property prediction vs design ─── */
-async function matDrawFig1b() {
-  const id = 'mat-chart1b';
+/* ── Fig 2 — grouped bar: property prediction vs design ───── */
+async function matDrawFig2() {
+  const id = 'mat-chart2';
   showSkeleton(id);
   try {
     const rows  = await csv(MAT_DATA_ROOT + 'fig1b-property-design.csv');
@@ -113,14 +113,14 @@ async function matDrawFig1b() {
       yaxis: { title: { text: 'Multimodal AI paper count', font: { size: 11 }, standoff: 8 },
                gridcolor: '#e2e8f0', linecolor: '#cbd5e1', tickfont: { size: 11 } }
     }), MAT_CONFIG);
-    wirePNG('dl-png-mat1b', id, 'mat-fig1b-property-design');
-    wireCSV('dl-csv-mat1b', rows, 'fig1b-property-design.csv');
+    wirePNG('dl-png-mat2', id, 'mat-fig2-property-design');
+    wireCSV('dl-csv-mat2', rows, 'fig2-property-design.csv');
   } catch (e) { showChartError(id, e.message); }
 }
 
-/* ── Fig 3a — stacked bar: absolute counts ────────────────── */
-async function matDrawFig3a() {
-  const id = 'mat-chart3a';
+/* ── Fig 3 — stacked bar: absolute counts ─────────────────── */
+async function matDrawFig3() {
+  const id = 'mat-chart3';
   showSkeleton(id);
   try {
     const rows  = await csv(MAT_DATA_ROOT + 'fig3a-category-counts.csv');
@@ -143,14 +143,14 @@ async function matDrawFig3a() {
       yaxis: { title: { text: 'Multimodal AI paper count', font: { size: 11 }, standoff: 8 },
                gridcolor: '#e2e8f0', linecolor: '#cbd5e1', tickfont: { size: 11 } }
     }), MAT_CONFIG);
-    wirePNG('dl-png-mat3a', id, 'mat-fig3a-category-counts');
-    wireCSV('dl-csv-mat3a', rows, 'fig3a-category-counts.csv');
+    wirePNG('dl-png-mat3', id, 'mat-fig3-category-counts');
+    wireCSV('dl-csv-mat3', rows, 'fig3-category-counts.csv');
   } catch (e) { showChartError(id, e.message); }
 }
 
-/* ── Fig 3b — 100% stacked bar: proportions ──────────────── */
-async function matDrawFig3b() {
-  const id = 'mat-chart3b';
+/* ── Fig 4 — 100% stacked bar: proportions ────────────────── */
+async function matDrawFig4() {
+  const id = 'mat-chart4';
   showSkeleton(id);
   try {
     const rows  = await csv(MAT_DATA_ROOT + 'fig3b-category-proportions.csv');
@@ -174,8 +174,8 @@ async function matDrawFig3b() {
                gridcolor: '#e2e8f0', linecolor: '#cbd5e1', tickfont: { size: 11 },
                ticksuffix: '%', range: [0, 101] }
     }), MAT_CONFIG);
-    wirePNG('dl-png-mat3b', id, 'mat-fig3b-category-proportions');
-    wireCSV('dl-csv-mat3b', rows, 'fig3b-category-proportions.csv');
+    wirePNG('dl-png-mat4', id, 'mat-fig4-category-proportions');
+    wireCSV('dl-csv-mat4', rows, 'fig4-category-proportions.csv');
   } catch (e) { showChartError(id, e.message); }
 }
 
@@ -210,7 +210,7 @@ async function matLoadStats() {
 
 /* ── Boot ─────────────────────────────────────────────────── */
 matLoadStats();
-matDrawFig1a();
-matDrawFig1b();
-matDrawFig3a();
-matDrawFig3b();
+matDrawFig1();
+matDrawFig2();
+matDrawFig3();
+matDrawFig4();

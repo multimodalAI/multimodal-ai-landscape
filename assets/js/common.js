@@ -2,11 +2,14 @@
    common.js — CSV cache, shared helpers, nav/footer injection
    ============================================================ */
 
-/* ── Site config ─────────────────────────────────────────── */
-const SITE_REPO = {
-  owner:  'multimodalAI',
-  repo:   'multimodal-ai-landscape',
-  branch: 'main'
+/* ── "Last updated" dates — single source of truth ────────
+   Edit these two lines whenever a dataset's underlying analysis is
+   refreshed. Every element marked with a [data-last-updated] attribute
+   (hero text, footer, badges, on either page) is synced to the value
+   below for that page — no need to hunt for hardcoded date strings. */
+const LAST_UPDATED = {
+  'index.html':    'January 2026',
+  'material.html': 'June 2026'
 };
 
 /* ── CSV cache ──────────────────────────────────────────── */
@@ -58,15 +61,6 @@ function displayModalityLabel(l) {
 }
 function centerLegend() {
   return { orientation: "h", x: 0.5, xanchor: "center", y: 1.05, yanchor: "bottom" };
-}
-
-/* ── Date helper ─────────────────────────────────────────── */
-function _fmtDate(iso) {
-  try {
-    const d = new Date(iso);
-    if (isNaN(d)) return null;
-    return d.toLocaleString('en-GB', { month: 'long', year: 'numeric' });
-  } catch (_) { return null; }
 }
 
 /* ── Chip factory ───────────────────────────────────────── */
@@ -215,7 +209,7 @@ const FOOTER_HTML = `
         </a>
         <p>Interactive data visualisations from the <em>Nature Machine
         Intelligence</em> Perspective on multimodal AI beyond vision and language.
-        Coverage: arXiv 2019-2025. Last updated <span id="footer-last-updated">February 2026</span>.</p>
+        Coverage: arXiv 2019-2025. Last updated <span data-last-updated>January 2026</span>.</p>
       </div>
       <div class="footer-cite-bibtex">
         <div class="bibtex-wrap">
@@ -305,67 +299,6 @@ function datasetFileUrl(meta, figKey) {
   return `./data/${meta.id}/${fname}`;
 }
 
-/* ── Last-updated resolver ───────────────────────────────── */
-/**
- * Resolve the most recent commit date for the repository and update
- * any #last-updated and #footer-last-updated elements on the page.
- *
- * Resolution order:
- *   1. localStorage cache (24-hour TTL, keyed by repo)
- *   2. GitHub Commits REST API
- *   3. ./assets/meta/build.json  { "built_at": "<ISO date>" }
- *   4. Leave existing element text intact (silent no-op)
- */
-async function setLastUpdated() {
-  const CACHE_KEY = `lastUpdated:${SITE_REPO.owner}/${SITE_REPO.repo}`;
-  const CACHE_TTL = 24 * 60 * 60 * 1000; // 24 h
-
-  function _apply(label) {
-    ['last-updated', 'footer-last-updated'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = label;
-    });
-  }
-
-  // 1. Check localStorage cache
-  try {
-    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-    if (cached && (Date.now() - cached.ts) < CACHE_TTL && cached.label) {
-      _apply(cached.label);
-      return;
-    }
-  } catch (_) { /* ignore storage errors */ }
-
-  // 2. Try GitHub Commits API
-  try {
-    const apiUrl =
-      `https://api.github.com/repos/${SITE_REPO.owner}/${SITE_REPO.repo}` +
-      `/commits?sha=${SITE_REPO.branch}&per_page=1`;
-    const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github.v3+json' } });
-    if (res.ok) {
-      const commits = await res.json();
-      const iso = commits?.[0]?.commit?.committer?.date || commits?.[0]?.commit?.author?.date;
-      const label = _fmtDate(iso);
-      if (label) {
-        _apply(label);
-        try {
-          localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), label }));
-        } catch (_) { /* ignore */ }
-        return;
-      }
-    }
-  } catch (_) { /* network / CORS errors are expected in some environments */ }
-
-  // 3. Try ./assets/meta/build.json
-  try {
-    const build = await fetchJSON('./assets/meta/build.json');
-    const label = _fmtDate(build?.built_at);
-    if (label) { _apply(label); return; }
-  } catch (_) { /* file may not exist */ }
-
-  // 4. Silent fallback — leave whatever is already in the DOM
-}
-
 /* ── Bootstrap: inject nav + footer, set active link ────── */
 (function bootstrap() {
   const navEl = document.getElementById('site-nav');
@@ -406,6 +339,10 @@ async function setLastUpdated() {
     if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', el.dataset.tip);
   });
 
-  // Resolve last-updated date asynchronously
-  setLastUpdated();
+  // Sync every [data-last-updated] element to the LAST_UPDATED config above
+  const lastUpdated = LAST_UPDATED[page] || LAST_UPDATED['index.html'];
+  document.querySelectorAll('[data-last-updated]').forEach(el => {
+    el.textContent = lastUpdated;
+  });
+
 })();
