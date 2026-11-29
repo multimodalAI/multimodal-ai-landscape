@@ -36,9 +36,8 @@
       <a href="index.html" class="topbar-link topbar-section-link">
         ← General AI Landscape
       </a>
-      <!-- PAPER LINK — uncomment when published
-      <a href="#" target="_blank" rel="noopener" class="topbar-link">Paper&nbsp;↗</a>
-      -->
+      <a href="https://iopscience.iop.org/article/10.1088/2515-7639/ae93fd"
+         target="_blank" rel="noopener" class="topbar-link">Paper&nbsp;↗</a>
       <a href="https://github.com/multimodalAI/multimodal-ai-landscape"
          class="topbar-github" target="_blank" rel="noopener" aria-label="GitHub repository">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -64,22 +63,19 @@
   <div class="container-wide">
     <div class="hero-content" style="max-width:100%">
       <div class="hero-text">
-        <!-- JOURNAL EYEBROW — uncomment when published
         <div class="page-hero-eyebrow">
           <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true">
             <circle cx="5" cy="5" r="5"/>
           </svg>
-          J. Phys. Mater. · 2026
+          Journal of Physics: Materials · 2026
         </div>
-        -->
         <h1 id="mat-hero-title">Multimodal AI for Materials Explorer</h1>
-        <!-- PAPER REFERENCE — uncomment when published
         <p class="hero-body">
-          This page presents interactive data visualisations based on the paper
-          <em>Generative and multimodal AI for materials prediction and design: Progress, challenges, and perspectives</em>
-          by Liu, Anjah, Jolly et al. (IOP Publishing, <em>Journal of Physics: Materials</em>).
+          This page presents interactive data visualisations based on the <em>Journal of Physics: Materials</em> paper
+          <a href="https://iopscience.iop.org/article/10.1088/2515-7639/ae93fd"
+             target="_blank" rel="noopener"><em>Generative and multimodal AI for materials prediction and design: progress, challenges, and perspectives</em></a>
+          by Liu, Anjah, Jolly et al.
         </p>
-        -->
         <p class="hero-body">
           The analysis covers publications from 2020 to 2025 and highlights the emerging research trends of generative and multimodal AI in Materials research. Publication data were derived from the
           <strong><a href="https://www.scopus.com/pages/home#basic" target="_blank" rel="noopener">Elsevier Scopus database</a></strong>.
@@ -319,23 +315,44 @@
 <!-- ── Footer ────────────────────────────────────────────── -->
 <footer class="site-footer" role="contentinfo">
   <div class="container-wide">
-    <div style="display:flex;align-items:flex-start;gap:32px;padding:40px 0 32px;flex-wrap:wrap">
-      <div>
-        <a href="material.html" class="nav-logo" style="text-decoration:none;margin-bottom:12px;display:inline-flex">
+    <div class="footer-citation-section">
+      <div class="footer-cite-info">
+        <a href="material.html" class="nav-logo" style="text-decoration:none">
           <img src="./assets/img/multimodalai-logo.png" alt="" class="nav-logo-img"
                width="28" height="28" aria-hidden="true" onerror="this.style.display='none'">
           Multimodal AI · Materials
         </a>
-        <p style="font-size:13.5px;color:var(--text-muted);line-height:1.75;max-width:380px;margin-top:10px">
-          Interactive data visualisations covering generative and multimodal AI trends
-          in Materials research. Coverage: Scopus 2020–2025.
-          Last updated <span data-last-updated>June 2026</span>.
-        </p>
-        <!-- BIBTEX BLOCK — uncomment when paper is published
-        <p style="font-size:13.5px;color:var(--text-muted);margin-top:8px">
-          Citation available after publication.
-        </p>
-        -->
+        <p>Interactive data visualisations from the <em>Journal of Physics: Materials</em>
+        paper on generative and multimodal AI for materials prediction and design.
+        Coverage: Scopus 2020–2025. Last updated <span data-last-updated>June 2026</span>.</p>
+      </div>
+      <div class="footer-cite-bibtex">
+        <div class="bibtex-wrap">
+          <div class="bibtex-header">
+            <span class="bibtex-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+              BibTeX
+            </span>
+            <span class="bibtex-hint">Copy the entry below for use in LaTeX documents</span>
+          </div>
+          <div class="bibtex-block"><button class="bibtex-copy-btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent.trim()).then(()=>{this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',1500)})" aria-label="Copy BibTeX to clipboard">Copy</button><code>@article{liu2026generative,
+  title   = {Generative and multimodal AI for materials prediction and design: progress, challenges, and perspectives},
+  author  = {Liu, Xianyuan and Anjah, Charles and Jolly, Benjamin E and Markanday, Jonathon F S
+             and Berry, Joshua and Wang, Haolin and Morley, Nicola A and Oliver, Robert D J
+             and Ramadan, Alexandra J and Ce Zhang, Delvin and Christofidou, Katerina A and Lu, Haiping},
+  journal = {Journal of Physics: Materials},
+  volume  = {9},
+  number  = {3},
+  pages   = {031003},
+  year    = {2026},
+  doi     = {10.1088/2515-7639/ae93fd},
+  url     = {https://doi.org/10.1088/2515-7639/ae93fd}
+}</code></div>
+        </div>
       </div>
     </div>
     <div class="footer-bottom">
